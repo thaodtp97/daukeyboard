@@ -1,0 +1,49 @@
+{
+  "name": "Đậu keyboard",
+  "url": "https://daukeyboard.vn",
+  "tagline": "Bàn phím cơ, bàn phím giả cơ, keycap và switch. Chọn đúng phím, chốt đơn qua tin nhắn.",
+  "lang": "vi",
+  "messenger": "https://www.facebook.com/thaodtp37/",
+  "threads": "https://www.threads.com/@dtpt.97",
+  "threadsHandle": "@dtpt.97",
+  "categories": [
+    {
+      "slug": "ban-phim-co",
+      "path": "/ban-phim-co/",
+      "name": "Bàn phím cơ",
+      "title": "Bàn phím cơ không dây 3 mode giá dưới 800k",
+      "description": "Bàn phím cơ 3 mode (dây, 2.4G, Bluetooth) Aula, Lingbao, Xinmeng tầm giá 489k đến 769k. Xem layout, switch, giá từng màu rồi nhắn Đậu keyboard chốt đơn.",
+      "intro": "Toàn bộ bàn phím cơ Đậu đang bán đều kết nối được 3 kiểu: cắm dây Type-C, dongle 2.4G và Bluetooth. Nghĩa là một bàn phím dùng được cho máy bàn, laptop lẫn iPad. Chọn theo kích thước trước, rồi chọn màu và switch sau.",
+      "filter": { "type": "co" }
+    },
+    {
+      "slug": "ban-phim-co-75",
+      "path": "/ban-phim-co/75/",
+      "name": "Bàn phím cơ 75%",
+      "parent": "ban-phim-co",
+      "title": "Bàn phím cơ 75% không dây: Aula F75, Aula S75 Pro",
+      "description": "Bàn phím cơ layout 75% gọn bàn mà vẫn đủ hàng phím F và phím mũi tên. So sánh Aula F75 và Aula S75 Pro, giá và màu đang có tại Đậu keyboard.",
+      "intro": "Layout 75% bỏ cụm phím số và gom cụm điều hướng lại sát nhau, nên bàn phím ngắn hơn bản full-size khá nhiều, chuột có thêm chỗ chạy. Bù lại vẫn giữ đủ hàng phím F1 đến F12 và cụm mũi tên, nên làm văn phòng hay chơi game đều không thiếu phím.",
+      "filter": { "type": "co", "layout": "75" }
+    },
+    {
+      "slug": "ban-phim-co-tkl",
+      "path": "/ban-phim-co/tkl/",
+      "name": "Bàn phím cơ TKL 87 phím",
+      "parent": "ban-phim-co",
+      "title": "Bàn phím cơ TKL 87 phím: Xinmeng M87 Lite, Lingbao K87",
+      "description": "Bàn phím cơ TKL 87 phím không dây 3 mode giá 489k: Xinmeng M87 Lite và Lingbao K87. Layout quen tay như phím full-size, chỉ bỏ cụm số.",
+      "intro": "TKL (tenkeyless) là bàn phím full-size bỏ cụm phím số bên phải. Các phím còn lại giữ nguyên vị trí như bàn phím quen thuộc, nên chuyển sang gần như không phải tập lại. Hợp với người muốn bàn phím gọn hơn mà không muốn layout lạ.",
+      "filter": { "type": "co", "layout": "tkl" }
+    },
+    {
+      "slug": "ban-phim-gia-co",
+      "path": "/ban-phim-gia-co/",
+      "name": "Bàn phím giả cơ",
+      "title": "Bàn phím giả cơ không dây 3 mode giá từ 279k",
+      "description": "Bàn phím giả cơ Aula S99, S99 Pro, S3187 kết nối 3 mode, giá 279k đến 379k. Giả cơ là gì, khác phím cơ chỗ nào, nên mua mẫu nào.",
+      "intro": "Bàn phím giả cơ dùng lớp màng cao su bên dưới phím thay cho switch cơ, nhưng keycap và kiểu dáng làm giống phím cơ. Ưu điểm là giá mềm hơn hẳn. Nếu ngân sách dưới 400k hoặc mua tặng người mới dùng, đây là lựa chọn dễ chịu.",
+      "filter": { "type": "gia-co" }
+    }
+  ]
+}

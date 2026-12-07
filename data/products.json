@@ -1,0 +1,322 @@
+[
+  {
+    "slug": "aula-f75",
+    "name": "Aula F75",
+    "brand": "Aula",
+    "type": "co",
+    "layout": "75",
+    "layoutText": "75% (gọn, vẫn đủ hàng phím F và phím mũi tên)",
+    "connection": "3 mode: dây Type-C, 2.4G, Bluetooth",
+    "bestSeller": 1,
+    "title": "Aula F75 xanh băng switch Star Vector, 3 mode, giá 630k",
+    "description": "Bàn phím cơ Aula F75 màu xanh băng, switch Star Vector, layout 75%, kết nối dây, 2.4G và Bluetooth. Giá 630k tại Đậu keyboard, nhắn Messenger hoặc Threads để chốt.",
+    "summary": "Mẫu bán chạy số 1 của Đậu. Layout 75% gọn bàn, kết nối được 3 kiểu nên một phím dùng chung cho máy bàn, laptop và iPad. Bản màu xanh băng đi cùng switch Star Vector.",
+    "variants": [
+      {
+        "color": "Xanh băng",
+        "switch": "Star Vector",
+        "price": 630000
+      }
+    ],
+    "fitFor": [
+      "Bàn làm việc nhỏ, muốn chừa chỗ cho chuột",
+      "Dùng chung nhiều máy (PC, laptop, iPad) nhờ 3 mode",
+      "Người mới chơi phím cơ muốn một mẫu phổ biến, dễ dùng"
+    ],
+    "notFor": [
+      "Cần cụm phím số để nhập liệu nhiều: xem Lingbao K98"
+    ],
+    "related": [
+      "aula-s75-pro",
+      "lingbao-k87"
+    ],
+    "ownerNote": "",
+    "youtube": "",
+    "images": []
+  },
+  {
+    "slug": "lingbao-k98",
+    "name": "Lingbao K98",
+    "brand": "Lingbao",
+    "type": "co",
+    "layout": "98",
+    "layoutText": "98% (gần full-size, có cụm phím số)",
+    "connection": "3 mode: dây Type-C, 2.4G, Bluetooth",
+    "bestSeller": 2,
+    "title": "Lingbao K98 đen đỏ switch Red Rabbit, 3 mode, giá 600k",
+    "description": "Bàn phím cơ Lingbao K98 màu đen đỏ, switch Red Rabbit, layout 98 có phím số, kết nối dây, 2.4G và Bluetooth. Giá 600k tại Đậu keyboard.",
+    "summary": "Muốn đủ cụm phím số mà bàn không quá dài thì K98 là câu trả lời: layout 98% dồn các phím sát nhau, giữ numpad nhưng gọn hơn bàn phím full-size thường. Bản đen đỏ đi switch Red Rabbit.",
+    "variants": [
+      {
+        "color": "Đen đỏ",
+        "switch": "Red Rabbit",
+        "price": 600000
+      }
+    ],
+    "fitFor": [
+      "Kế toán, nhập liệu, làm Excel cần phím số",
+      "Đang quen bàn phím full-size, không muốn bỏ numpad",
+      "Thích phối màu đen đỏ cá tính"
+    ],
+    "notFor": [
+      "Bàn quá chật: xem dòng 75% như Aula F75"
+    ],
+    "related": [
+      "lingbao-k87",
+      "aula-f75"
+    ],
+    "ownerNote": "",
+    "youtube": "",
+    "images": []
+  },
+  {
+    "slug": "xinmeng-m87-lite",
+    "name": "Xinmeng M87 Lite",
+    "brand": "Xinmeng",
+    "type": "co",
+    "layout": "tkl",
+    "layoutText": "TKL 87 phím (full-size bỏ cụm số)",
+    "connection": "3 mode: dây Type-C, 2.4G, Bluetooth",
+    "bestSeller": 3,
+    "title": "Xinmeng M87 Lite trắng tím pastel switch Coconut White, 3 mode, giá 489k",
+    "description": "Bàn phím cơ Xinmeng M87 Lite màu trắng tím pastel, switch Coconut White, layout TKL 87 phím, kết nối dây, 2.4G và Bluetooth. Giá 489k tại Đậu keyboard.",
+    "summary": "Layout TKL 87 phím quen tay như bàn phím thường, chỉ bỏ cụm số bên phải. Phối trắng tím pastel nhẹ nhàng, kết nối 3 mode, switch Coconut White, giá 489k.",
+    "variants": [
+      {
+        "color": "Trắng tím pastel",
+        "switch": "Coconut White",
+        "price": 489000
+      }
+    ],
+    "fitFor": [
+      "Thích tông pastel nhẹ nhàng cho góc làm việc",
+      "Chuyển từ bàn phím văn phòng sang phím cơ mà không muốn tập lại layout",
+      "Ngân sách dưới 500k"
+    ],
+    "notFor": [
+      "Cần phím số: xem Lingbao K98"
+    ],
+    "related": [
+      "lingbao-k87",
+      "aula-f75"
+    ],
+    "ownerNote": "",
+    "youtube": "",
+    "images": []
+  },
+  {
+    "slug": "lingbao-k87",
+    "name": "Lingbao K87",
+    "brand": "Lingbao",
+    "type": "co",
+    "layout": "tkl",
+    "layoutText": "TKL 87 phím (full-size bỏ cụm số)",
+    "connection": "3 mode: dây Type-C, 2.4G, Bluetooth",
+    "bestSeller": 4,
+    "title": "Lingbao K87 xanh thanh sơn switch Chitu, 3 mode, giá 489k",
+    "description": "Bàn phím cơ Lingbao K87 màu xanh thanh sơn, switch Chitu, layout TKL 87 phím, kết nối dây, 2.4G và Bluetooth. Giá 489k tại Đậu keyboard.",
+    "summary": "Anh em cỡ nhỏ của Lingbao K98: bỏ cụm số để gọn bàn, giữ nguyên layout quen thuộc. Màu xanh thanh sơn, switch Chitu, giá 489k.",
+    "variants": [
+      {
+        "color": "Xanh thanh sơn",
+        "switch": "Chitu",
+        "price": 489000
+      }
+    ],
+    "fitFor": [
+      "Thích tông xanh trầm, dễ phối setup",
+      "Muốn TKL quen tay, ngân sách dưới 500k",
+      "Dùng chung nhiều máy nhờ 3 mode"
+    ],
+    "notFor": [
+      "Cần phím số: xem Lingbao K98"
+    ],
+    "related": [
+      "xinmeng-m87-lite",
+      "lingbao-k98"
+    ],
+    "ownerNote": "",
+    "youtube": "",
+    "images": []
+  },
+  {
+    "slug": "aula-s75-pro",
+    "name": "Aula S75 Pro",
+    "brand": "Aula",
+    "type": "co",
+    "layout": "75",
+    "layoutText": "75% (gọn, vẫn đủ hàng phím F và phím mũi tên)",
+    "connection": "3 mode: dây Type-C, 2.4G, Bluetooth",
+    "bestSeller": 5,
+    "title": "Aula S75 Pro đen hồng, hồng đào, 3 mode, giá từ 699k",
+    "description": "Bàn phím cơ Aula S75 Pro layout 75%, 3 mode. Bản đen hồng switch Star Vector 699k, bản hồng đào switch Star Vector hoặc Caramel 769k. Nhắn Đậu keyboard để chốt.",
+    "summary": "Hai phối màu hồng được hỏi nhiều nhất ở Đậu: đen hồng cá tính và hồng đào ngọt ngào. Layout 75% gọn bàn, kết nối 3 mode. Bản hồng đào chọn được switch Star Vector hoặc Caramel.",
+    "variants": [
+      {
+        "color": "Đen hồng",
+        "switch": "Star Vector",
+        "price": 699000
+      },
+      {
+        "color": "Hồng đào",
+        "switch": "Star Vector",
+        "price": 769000
+      },
+      {
+        "color": "Hồng đào",
+        "switch": "Caramel",
+        "price": 769000
+      }
+    ],
+    "fitFor": [
+      "Setup tông hồng, góc làm việc nữ tính",
+      "Muốn bản 75% nhiều lựa chọn màu và switch hơn",
+      "Mua làm quà tặng"
+    ],
+    "notFor": [
+      "Ngân sách dưới 650k: xem Aula F75"
+    ],
+    "related": [
+      "aula-f75",
+      "aula-s99"
+    ],
+    "ownerNote": "",
+    "youtube": "",
+    "images": []
+  },
+  {
+    "slug": "aula-s99",
+    "name": "Aula S99",
+    "brand": "Aula",
+    "type": "gia-co",
+    "layout": "99",
+    "layoutText": "99 phím (có cụm phím số)",
+    "connection": "3 mode: dây Type-C, 2.4G, Bluetooth",
+    "bestSeller": 7,
+    "title": "Aula S99 bàn phím giả cơ 3 mode, xanh dương, xanh lá, retro, hồng đào",
+    "description": "Bàn phím giả cơ Aula S99 có phím số, kết nối dây, 2.4G và Bluetooth. Màu xanh dương, xanh lá, retro giá 329k, màu hồng đào 379k tại Đậu keyboard.",
+    "summary": "Bàn phím giả cơ đủ cụm phím số, kết nối 3 mode, nhiều màu để chọn. Giá dễ chịu cho văn phòng, học sinh sinh viên hoặc mua làm quà.",
+    "variants": [
+      {
+        "color": "Xanh dương",
+        "switch": "Giả cơ",
+        "price": 329000
+      },
+      {
+        "color": "Xanh lá",
+        "switch": "Giả cơ",
+        "price": 329000
+      },
+      {
+        "color": "Retro",
+        "switch": "Giả cơ",
+        "price": 329000
+      },
+      {
+        "color": "Hồng đào",
+        "switch": "Giả cơ",
+        "price": 379000
+      }
+    ],
+    "fitFor": [
+      "Ngân sách khoảng 300k, cần đủ phím số",
+      "Văn phòng, học online, gõ nhiều chữ",
+      "Mua tặng người chưa từng dùng phím cơ"
+    ],
+    "notFor": [
+      "Muốn cảm giác và tiếng gõ của switch cơ thật: xem dòng bàn phím cơ"
+    ],
+    "related": [
+      "aula-s99-pro",
+      "aula-s3187"
+    ],
+    "ownerNote": "",
+    "youtube": "",
+    "images": []
+  },
+  {
+    "slug": "aula-s99-pro",
+    "name": "Aula S99 Pro",
+    "brand": "Aula",
+    "type": "gia-co",
+    "layout": "99",
+    "layoutText": "99 phím (có cụm phím số)",
+    "connection": "3 mode: dây Type-C, 2.4G, Bluetooth",
+    "bestSeller": 8,
+    "title": "Aula S99 Pro bàn phím giả cơ 3 mode, xanh dương, xanh lá, retro, giá 379k",
+    "description": "Bàn phím giả cơ Aula S99 Pro có phím số, kết nối dây, 2.4G và Bluetooth, màu xanh dương, xanh lá, retro. Giá 379k tại Đậu keyboard.",
+    "summary": "Bản nâng cấp của Aula S99, cùng layout 99 phím có cụm số và kết nối 3 mode. Ba màu xanh dương, xanh lá, retro, giá 379k.",
+    "variants": [
+      {
+        "color": "Xanh dương",
+        "switch": "Giả cơ",
+        "price": 379000
+      },
+      {
+        "color": "Xanh lá",
+        "switch": "Giả cơ",
+        "price": 379000
+      },
+      {
+        "color": "Retro",
+        "switch": "Giả cơ",
+        "price": 379000
+      }
+    ],
+    "fitFor": [
+      "Muốn bản Pro của S99, ngân sách dưới 400k",
+      "Văn phòng, nhập liệu cần phím số",
+      "Dùng chung nhiều máy nhờ 3 mode"
+    ],
+    "notFor": [
+      "Muốn tiết kiệm thêm 50k: xem Aula S99"
+    ],
+    "related": [
+      "aula-s99",
+      "aula-s3187"
+    ],
+    "ownerNote": "",
+    "youtube": "",
+    "images": []
+  },
+  {
+    "slug": "aula-s3187",
+    "name": "Aula S3187",
+    "brand": "Aula",
+    "type": "gia-co",
+    "layout": "compact",
+    "layoutText": "84 phím (gọn, không có cụm số)",
+    "connection": "3 mode: dây Type-C, 2.4G, Bluetooth",
+    "bestSeller": 9,
+    "title": "Aula S3187 bàn phím giả cơ 3 mode, đen hồng 279k",
+    "description": "Bàn phím giả cơ Aula S3187 layout gọn, kết nối dây, 2.4G và Bluetooth. Màu đen hồng 279k, các màu khác 299k tại Đậu keyboard.",
+    "summary": "Mẫu rẻ nhất mà vẫn đủ 3 mode kết nối. Layout gọn không có cụm số, hợp bàn nhỏ và người hay mang phím theo. Đen hồng 279k, các màu khác 299k.",
+    "variants": [
+      {
+        "color": "Đen hồng",
+        "switch": "Giả cơ",
+        "price": 279000
+      },
+      {
+        "color": "Các màu khác (nhắn shop xem màu còn hàng)",
+        "switch": "Giả cơ",
+        "price": 299000
+      }
+    ],
+    "fitFor": [
+      "Ngân sách dưới 300k",
+      "Bàn nhỏ, hay mang phím đi học, đi làm",
+      "Gõ cho iPad, máy tính bảng qua Bluetooth"
+    ],
+    "notFor": [
+      "Cần phím số: xem Aula S99"
+    ],
+    "related": [
+      "aula-s99",
+      "aula-s99-pro"
+    ],
+    "ownerNote": "",
+    "youtube": "",
+    "images": []
+  }
+]
