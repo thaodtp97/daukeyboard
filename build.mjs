@@ -144,7 +144,7 @@ function orderBox(p, variant) {
     <a class="btn btn-t" href="${site.threads}" rel="noopener" target="_blank">Nhắn Threads ${esc(site.threadsHandle)}</a>
     <button class="btn btn-c" type="button" data-copy="${esc(msg)}">Copy tin nhắn</button>
   </div>
-  <p class="muted small">Bấm “Copy tin nhắn” rồi dán vào Messenger/Threads cho nhanh.</p>
+  <p class="muted small">Freeship mọi đơn · COD cọc 30k · Chốt trước 17h gửi trong ngày. Bấm “Copy tin nhắn” rồi dán vào Messenger/Threads cho nhanh.</p>
 </div>`;
 }
 
@@ -226,6 +226,7 @@ for (const p of products) {
       <tr><th>Switch</th><td>${esc([...new Set(p.variants.map((v) => v.switch))].join(", "))}</td></tr>
     </table>
   </section>
+  <div class="warn small"><strong>Lưu ý sạc:</strong> không cắm sạc trực tiếp vào ổ điện, chỉ sạc qua máy tính, laptop hoặc sạc dự phòng. <a href="/bao-hanh-doi-tra/">Xem bảo hành</a></div>
   <section class="fit">
     <div><h2>Hợp với ai</h2><ul>${p.fitFor.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>
     <div><h2>Chưa hợp nếu</h2><ul>${p.notFor.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>

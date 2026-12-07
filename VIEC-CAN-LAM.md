@@ -8,6 +8,4 @@
 - **Aula S99** (/p/aula-s99/): thiếu ảnh thật, video gõ thử, nhận xét của chị (2-3 câu)
 - **Aula S99 Pro** (/p/aula-s99-pro/): thiếu ảnh thật, video gõ thử, nhận xét của chị (2-3 câu)
 - **Aula S3187** (/p/aula-s3187/): thiếu ảnh thật, video gõ thử, nhận xét của chị (2-3 câu)
-- Trang **/bao-hanh-doi-tra/** đang ở chế độ nháp (review: true): chị đọc, sửa, điền khung vàng rồi báo Claude bỏ nháp
-- Trang **/dat-hang/** đang ở chế độ nháp (review: true): chị đọc, sửa, điền khung vàng rồi báo Claude bỏ nháp
 - Trang **/gioi-thieu/** đang ở chế độ nháp (review: true): chị đọc, sửa, điền khung vàng rồi báo Claude bỏ nháp
