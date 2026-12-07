@@ -5,7 +5,7 @@
     "brand": "Aula",
     "type": "co",
     "layout": "75",
-    "layoutText": "75% (gọn, vẫn đủ hàng phím F và phím mũi tên)",
+    "layoutText": "75%, 80 phím (gọn, vẫn đủ hàng phím F và phím mũi tên)",
     "connection": "3 mode: dây Type-C, 2.4G, Bluetooth",
     "bestSeller": 1,
     "title": "Aula F75 xanh băng switch Star Vector, 3 mode, giá 630k",
@@ -32,7 +32,15 @@
     ],
     "ownerNote": "",
     "youtube": "",
-    "images": []
+    "images": [],
+    "highlights": [
+      "Gasket mount, đệm tiêu âm nhiều lớp, gõ êm và đầm tay",
+      "Hotswap toàn bộ phím, thay switch không cần hàn",
+      "Pin 4000mAh",
+      "Núm xoay chỉnh âm lượng và đèn",
+      "LED RGB nhiều hiệu ứng",
+      "Bluetooth 5.0 nhớ 3 thiết bị"
+    ]
   },
   {
     "slug": "lingbao-k98",
@@ -67,7 +75,13 @@
     ],
     "ownerNote": "",
     "youtube": "",
-    "images": []
+    "images": [],
+    "highlights": [
+      "Gasket mount kèm 5 lớp tiêu âm",
+      "Hotswap 3 pin và 5 pin",
+      "Pin dung lượng lớn, dùng lâu mới phải sạc",
+      "LED RGB"
+    ]
   },
   {
     "slug": "xinmeng-m87-lite",
@@ -102,7 +116,14 @@
     ],
     "ownerNote": "",
     "youtube": "",
-    "images": []
+    "images": [],
+    "highlights": [
+      "Gasket mount, 5 lớp tiêu âm",
+      "Hotswap 5 pin",
+      "Keycap PBT double-shot",
+      "LED RGB từng phím",
+      "Bản 3 chế độ có pin 5000mAh"
+    ]
   },
   {
     "slug": "lingbao-k87",
@@ -137,7 +158,14 @@
     ],
     "ownerNote": "",
     "youtube": "",
-    "images": []
+    "images": [],
+    "highlights": [
+      "Gasket mount",
+      "Hotswap toàn bộ phím",
+      "Keycap PBT",
+      "Pin 4000mAh",
+      "Bluetooth nhớ 3 thiết bị"
+    ]
   },
   {
     "slug": "aula-s75-pro",
@@ -145,7 +173,7 @@
     "brand": "Aula",
     "type": "co",
     "layout": "75",
-    "layoutText": "75% (gọn, vẫn đủ hàng phím F và phím mũi tên)",
+    "layoutText": "75%, 80 phím (gọn, vẫn đủ hàng phím F và phím mũi tên)",
     "connection": "3 mode: dây Type-C, 2.4G, Bluetooth",
     "bestSeller": 5,
     "title": "Aula S75 Pro đen hồng, hồng đào, 3 mode, giá từ 699k",
@@ -182,7 +210,15 @@
     ],
     "ownerNote": "",
     "youtube": "",
-    "images": []
+    "images": [],
+    "highlights": [
+      "Gasket mount, nhiều lớp tiêu âm",
+      "Màn hình TFT 1.14 inch",
+      "Núm xoay kim loại",
+      "Hotswap toàn bộ phím",
+      "Pin 4000mAh",
+      "Keycap double-shot"
+    ]
   },
   {
     "slug": "aula-s99",
@@ -232,7 +268,14 @@
     ],
     "ownerNote": "",
     "youtube": "",
-    "images": []
+    "images": [],
+    "highlights": [
+      "5 lớp đệm, gõ êm, ít ồn",
+      "Pin 2000mAh",
+      "Núm xoay đa năng",
+      "LED RGB",
+      "Bản không màn hình, giá mềm hơn bản Pro"
+    ]
   },
   {
     "slug": "aula-s99-pro",
@@ -277,7 +320,14 @@
     ],
     "ownerNote": "",
     "youtube": "",
-    "images": []
+    "images": [],
+    "highlights": [
+      "Màn hình hiển thị pin, chế độ kết nối và hình ảnh",
+      "Núm xoay đa năng",
+      "Pin 2000mAh",
+      "5 lớp đệm, gõ êm",
+      "LED rainbow 8 hiệu ứng"
+    ]
   },
   {
     "slug": "aula-s3187",
@@ -317,6 +367,13 @@
     ],
     "ownerNote": "",
     "youtube": "",
-    "images": []
+    "images": [],
+    "highlights": [
+      "Keycap trong suốt khắc cạnh, lên đèn rất xinh",
+      "Núm xoay 2 chế độ: chơi game chỉnh đèn, làm việc chỉnh âm lượng",
+      "Pin 1800mAh",
+      "LED RGB 8 hiệu ứng",
+      "Bluetooth 5.2 nhớ 3 thiết bị"
+    ]
   }
 ]

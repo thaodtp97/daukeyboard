@@ -1,0 +1,31 @@
+name: Gemini viết bài nháp
+on:
+  workflow_dispatch:
+    inputs:
+      slugs:
+        description: "Slug bài cần viết, cách nhau dấu phẩy (bỏ trống = mọi brief đang chờ)"
+        required: false
+        default: ""
+permissions:
+  contents: write
+concurrency: gemini-viet
+jobs:
+  viet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Gemini viết nháp
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node writer/viet-bai.mjs "${{ github.event.inputs.slugs }}"
+      - name: Đẩy nháp sang nhánh nhap-gemini (chưa lên web, chờ Claude biên tập)
+        run: |
+          git config user.name "dau-bot"
+          git config user.email "dau-bot@users.noreply.github.com"
+          git checkout -B nhap-gemini
+          git add content/tu-van writer/briefs.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Gemini viết nháp: ${{ github.event.inputs.slugs || 'các brief đang chờ' }}"
+          git push -f origin nhap-gemini

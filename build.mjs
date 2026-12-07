@@ -3,11 +3,13 @@
 import fs from "node:fs";
 import path from "node:path";
 import { artBox, swatch, icon, palette } from "./lib/art.mjs";
+import { imgPath } from "./lib/slug.mjs";
 
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const OUT = path.join(ROOT, "dist");
 const site = readJSON("data/site.json");
 const products = readJSON("data/products.json");
+const anh = readJSON("data/anh.json");
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
 fs.rmSync(OUT, { recursive: true, force: true });
 
@@ -45,6 +47,12 @@ function readMeta(file) {
   return { meta, body: fill(raw.replace(/^<!--[\s\S]*?-->/, "")) };
 }
 
+// Ảnh thật đã tải về (public/img/p/...) theo mẫu + màu
+function photos(p, color) {
+  const ids = (anh[p.slug] || {})[color] || [];
+  return ids.map((_, i) => imgPath(p.slug, color, i)).filter((u) => fs.existsSync(path.join(ROOT, "public", u)));
+}
+function firstPhoto(p) { for (const c of uniq(p.variants.map((v) => v.color))) { const ph = photos(p, c); if (ph.length) return { src: ph[0], color: c }; } return null; }
 const sitemap = [];
 const todos = [];
 
@@ -136,8 +144,9 @@ const colorsOf = (p) => uniq(p.variants.map((v) => v.color));
 
 function card(p, rank) {
   const first = p.variants[0].color;
-  const media = p.images[0]
-    ? `<img src="${p.images[0]}" alt="${esc(p.name)}" loading="lazy" width="600" height="450">`
+  const ph = firstPhoto(p);
+  const media = ph
+    ? `<img src="${ph.src}" alt="${esc(typeName(p))} ${esc(p.name)} màu ${esc(ph.color)}" loading="lazy" width="1200" height="900">`
     : artBox(p.layout, first, `Ảnh minh hoạ ${p.name} màu ${first}`);
   return `<a class="card" href="/p/${p.slug}/">
   <div class="card-media">${media}${rank ? `<span class="badge">Bán chạy #${rank}</span>` : ""}</div>
@@ -183,15 +192,20 @@ for (const p of products) {
   trail.push({ name: p.name, path: `/p/${p.slug}/` });
 
   const missing = [];
-  if (!p.images.length) missing.push("ảnh thật");
+  { const noPh = uniq(p.variants.map((v) => v.color)).filter((c) => !photos(p, c).length); if (noPh.length) missing.push(`ảnh thật màu ${noPh.join(", ")}`); }
   if (!p.youtube) missing.push("video gõ thử");
   if (!p.ownerNote) missing.push("nhận xét của chị (2-3 câu)");
   if (missing.length) todos.push(`- **${p.name}** (/p/${p.slug}/): thiếu ${missing.join(", ")}`);
 
   const colors = colorsOf(p);
-  const gallery = p.images.length
-    ? `<div class="gallery">${p.images.map((src, i) => `<img src="${src}" alt="${esc(p.name)} ảnh ${i + 1}" ${i ? 'loading="lazy"' : ""} width="900" height="675">`).join("")}</div>`
-    : `<div class="gallery">${colors.map((c, i) => `<div class="art-slot" data-color="${esc(c)}"${i ? " hidden" : ""}>${artBox(p.layout, c, `Ảnh minh hoạ ${p.name} màu ${c}`, "art-big")}</div>`).join("")}<p class="art-note">Ảnh minh hoạ màu sắc. Ảnh thật và video gõ thử đang cập nhật.</p></div>`;
+  const anyPhoto = colors.some((c) => photos(p, c).length);
+  const gallery = `<div class="gallery">${colors.map((c, i) => {
+    const ph = photos(p, c);
+    const inner = ph.length
+      ? ph.map((src, j) => `<img src="${src}" alt="${esc(typeName(p))} ${esc(p.name)} màu ${esc(c)}${ph.length > 1 ? ` ảnh ${j + 1}` : ""}" width="1200" height="900"${i || j ? ' loading="lazy"' : ""}>`).join("")
+      : artBox(p.layout, c, `Ảnh minh hoạ ${p.name} màu ${c}`, "art-big");
+    return `<div class="art-slot" data-color="${esc(c)}"${i ? " hidden" : ""}>${inner}</div>`;
+  }).join("")}<p class="art-note">${anyPhoto ? "Ảnh thật do Đậu chụp. Màu chưa có ảnh đang dùng hình minh hoạ." : "Ảnh minh hoạ màu sắc. Ảnh thật đang cập nhật."}</p></div>`;
 
   const video = p.youtube
     ? `<section class="block"><h2>Nghe tiếng gõ ${esc(p.name)}</h2><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(p.youtube)}" title="Tiếng gõ ${esc(p.name)}" loading="lazy" allowfullscreen></iframe></div></section>`
@@ -204,7 +218,7 @@ for (const p of products) {
   const schema = [{
     "@context": "https://schema.org", "@type": "Product",
     name: `${typeName(p)} ${p.name}`, brand: { "@type": "Brand", name: p.brand }, description: p.summary,
-    ...(p.images.length ? { image: p.images.map((i) => site.url + i) } : {}),
+    ...(firstPhoto(p) ? { image: uniq(p.variants.map((v) => v.color)).flatMap((c) => photos(p, c)).map((i) => site.url + i) } : {}),
     offers: { "@type": "AggregateOffer", priceCurrency: "VND", lowPrice: minPrice(p), highPrice: maxPrice(p),
       offerCount: p.variants.length, availability: "https://schema.org/InStock", seller: { "@type": "Organization", name: site.name } },
   }, breadcrumb(trail)];
@@ -232,6 +246,7 @@ for (const p of products) {
   </div>
   ${video}
   ${note}
+  ${p.highlights?.length ? `<section class="block"><h2>Điểm nổi bật</h2><ul class="hl-list">${p.highlights.map((h) => `<li>${icon("check")}<span>${esc(h)}</span></li>`).join("")}</ul></section>` : ""}
   <div class="p-grid">
     <section class="block">
       <h2>Thông số chính</h2>
@@ -336,7 +351,7 @@ ${ctaBand()}`;
   const body = `<div class="wrap">${crumbsHtml(trail)}</div>
 <section class="wrap cat-head"><h1>Tư vấn chọn bàn phím</h1>
 <p class="lead">Chọn layout, chọn switch, so sánh từng cặp mẫu, cách dùng và xử lý lỗi. Viết từ chính những câu khách hỏi Đậu mỗi ngày.</p></section>
-<section class="wrap"><div class="posts">${posts.map(postCard).join("") || "<p>Bài đầu tiên đang được viết.</p>"}</div></section>
+<section class="wrap"><div class="posts">${published.map(postCard).join("") || "<p>Các bài tư vấn đầu tiên đang được Đậu hoàn thiện, quay lại sau ít hôm nhé.</p>"}</div></section>
 ${ctaBand()}`;
   write("/tu-van/", layout({ path: "/tu-van/", title: `Tư vấn chọn bàn phím cơ, giả cơ | ${site.name}`,
     description: "Hướng dẫn chọn bàn phím cơ, bàn phím giả cơ, layout, switch, so sánh mẫu và cách sử dụng từ Đậu keyboard.",

@@ -249,3 +249,8 @@ h3{font-size:1.05rem;font-weight:700;margin:0}
 }
 @media (max-width:380px){ .p-info .perks{grid-template-columns:1fr} .logo{font-size:1.05rem} }
 @media (prefers-reduced-motion:reduce){ *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important} }
+.gallery .art-slot{display:grid;gap:12px}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-lg);background:var(--surface-2)}
+.hl-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.hl-list li{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border-radius:var(--r-sm);padding:12px 14px;box-shadow:var(--shadow)}
+.hl-list .ic{color:var(--bean);margin-top:3px}

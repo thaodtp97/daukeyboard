@@ -1,0 +1,83 @@
+// "Lính" Gemini: viết bài nháp theo brief trong writer/briefs.json
+// Chạy: GEMINI_API_KEY=... node writer/viet-bai.mjs [slug1,slug2]   (không có slug = mọi brief "cho-gemini")
+// Kết quả: content/tu-van/<slug>.html ở chế độ nháp (review: true). Claude sẽ biên tập trước khi đăng.
+import fs from "node:fs";
+import path from "node:path";
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const KEY = process.env.GEMINI_API_KEY;
+if (!KEY) { console.error("Thiếu GEMINI_API_KEY (đặt trong GitHub Secrets)."); process.exit(1); }
+let MODEL = process.env.GEMINI_MODEL || "gemini-flash-latest";
+const rules = fs.readFileSync(path.join(ROOT, "writer/LUAT-VIET.md"), "utf8");
+const briefsFile = path.join(ROOT, "writer/briefs.json");
+const briefs = JSON.parse(fs.readFileSync(briefsFile, "utf8"));
+const products = JSON.parse(fs.readFileSync(path.join(ROOT, "data/products.json"), "utf8"));
+const want = (process.argv[2] || "").split(",").map((s) => s.trim()).filter(Boolean);
+const todo = briefs.filter((b) => (want.length ? want.includes(b.slug) : b.status === "cho-gemini"));
+if (!todo.length) { console.log("Không có brief nào cần viết."); process.exit(0); }
+
+async function pickModel() {
+  // Nếu model mặc định không còn, tự chọn model "flash" mới nhất có hỗ trợ generateContent
+  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${KEY}`);
+  const j = await r.json();
+  const names = (j.models || []).filter((m) => (m.supportedGenerationMethods || []).includes("generateContent")).map((m) => m.name.replace("models/", ""));
+  if (names.includes(MODEL)) return MODEL;
+  const flash = names.filter((n) => /flash/.test(n) && !/lite|image|tts|live|exp/.test(n)).sort().reverse();
+  return flash[0] || names[0];
+}
+
+function productFacts(slugs) {
+  return slugs.map((s) => products.find((p) => p.slug === s)).filter(Boolean).map((p) =>
+    `- ${p.name} (${p.type === "co" ? "bàn phím cơ" : "bàn phím giả cơ"}), link /p/${p.slug}/
+  Layout: ${p.layoutText}. Kết nối: ${p.connection}.
+  Màu/switch/giá: ${p.variants.map((v) => `${v.color} / ${v.switch} / ${v.price.toLocaleString("vi-VN")}đ`).join("; ")}
+  Điểm nổi bật (shop xác nhận): ${(p.highlights || []).join("; ")}
+  Hợp với: ${p.fitFor.join("; ")}`).join("\n");
+}
+
+function clean(html) {
+  return html.replace(/^```(?:html)?\s*/i, "").replace(/```\s*$/, "")
+    .replace(/<\/?(html|head|body|h1|script|style|iframe)[^>]*>/gi, "").replace(/—/g, ",").trim();
+}
+
+MODEL = await pickModel();
+console.log(`Dùng model: ${MODEL}`);
+for (const b of todo) {
+  const prompt = `${rules}
+
+# BRIEF BÀI VIẾT
+- Từ khóa chính: ${b.keyword}
+- Từ khóa phụ: ${b.secondary.join(", ")}
+- Người đọc và ý định: ${b.intent}
+- Tiêu đề bài (h1, KHÔNG lặp lại trong thân bài): ${b.h1}
+- Dàn ý bắt buộc (mỗi ý là 1 mục h2, có thể đổi chữ cho tự nhiên): ${b.outline.map((o, i) => `\n  ${i + 1}. ${o}`).join("")}
+- Độ dài: khoảng ${b.words} chữ
+- Link nội bộ được phép dùng: ${b.links.join(", ")}
+
+# DỮ LIỆU SẢN PHẨM (chỉ dùng thông tin trong đây)
+${productFacts(b.products) || "(bài này không nói về mẫu cụ thể)"}
+
+Viết bài ngay. Chỉ trả về HTML thân bài.`;
+  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${KEY}`, {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { temperature: 0.6 } }),
+  });
+  const j = await res.json();
+  const text = j?.candidates?.[0]?.content?.parts?.map((p) => p.text).join("") || "";
+  if (!res.ok || !text) { console.log(`LỖI ${b.slug}: ${res.status} ${JSON.stringify(j).slice(0, 300)}`); continue; }
+  const header = `<!--
+title: ${b.title}
+description: ${b.description}
+h1: ${b.h1}
+excerpt: ${b.excerpt}
+date: ${new Date().toISOString().slice(0, 10)}
+products: ${b.products.join(", ")}
+review: true
+writer: gemini (${MODEL}), chưa biên tập
+-->
+`;
+  fs.mkdirSync(path.join(ROOT, "content/tu-van"), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, "content/tu-van", `${b.slug}.html`), header + clean(text) + "\n");
+  b.status = "gemini-da-viet";
+  console.log(`OK ${b.slug} (${text.split(/\s+/).length} chữ)`);
+}
+fs.writeFileSync(briefsFile, JSON.stringify(briefs, null, 2) + "\n");
