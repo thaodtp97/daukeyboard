@@ -9,4 +9,4 @@ Web tĩnh, không cần cài gì. Cloudflare Pages tự build mỗi khi có thay
 - Build: `node build.mjs` → thư mục `dist/`
 - Việc còn thiếu: `VIEC-CAN-LAM.md` (tự tạo mỗi lần build)
 
-Cloudflare Pages: Build command `node build.mjs`, Build output directory `dist`.
+Cloudflare (Workers): Build command `npm run build`, Deploy command `npx wrangler deploy` (đọc wrangler.jsonc, phục vụ thư mục `dist`).

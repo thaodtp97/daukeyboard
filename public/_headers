@@ -1,7 +1,9 @@
-# Bản xem thử trên *.pages.dev không cho Google index (tránh trùng với tên miền chính sau này)
-https://:project.pages.dev/*
+# Bản xem thử trên *.workers.dev / *.pages.dev không cho Google index (tránh trùng với tên miền chính sau này)
+https://daukeyboard.:account.workers.dev/*
   X-Robots-Tag: noindex
-https://:version.:project.pages.dev/*
+https://:version-daukeyboard.:account.workers.dev/*
+  X-Robots-Tag: noindex
+https://:project.pages.dev/*
   X-Robots-Tag: noindex
 
 /*
