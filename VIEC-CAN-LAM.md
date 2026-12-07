@@ -9,4 +9,8 @@
 - **Aula S99 Pro** (/p/aula-s99-pro/): thiếu video gõ thử, nhận xét của chị (2-3 câu)
 - **Aula S3187** (/p/aula-s3187/): thiếu video gõ thử, nhận xét của chị (2-3 câu)
 - Trang **/gioi-thieu/** đang ở chế độ nháp (review: true): chị đọc, sửa, điền khung vàng rồi báo Claude bỏ nháp
+- Bài tư vấn **/tu-van/ban-phim-co-cho-nu-mau-hong-pastel/** đang nháp: chị thêm ảnh/video, đọc duyệt rồi báo Claude đăng
+- Bài tư vấn **/tu-van/ban-phim-gia-co-la-gi/** đang nháp: chị thêm ảnh/video, đọc duyệt rồi báo Claude đăng
+- Bài tư vấn **/tu-van/cach-sac-ban-phim-khong-day/** đang nháp: chị thêm ảnh/video, đọc duyệt rồi báo Claude đăng
 - Bài tư vấn **/tu-van/chon-layout-ban-phim-75-tkl-98/** đang nháp: chị thêm ảnh/video, đọc duyệt rồi báo Claude đăng
+- Bài tư vấn **/tu-van/so-sanh-aula-f75-va-aula-s75-pro/** đang nháp: chị thêm ảnh/video, đọc duyệt rồi báo Claude đăng
