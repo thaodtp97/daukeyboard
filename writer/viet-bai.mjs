@@ -45,6 +45,7 @@ let failed = 0;
 MODEL = await pickModel();
 console.log(`Dùng model: ${MODEL}`);
 for (const b of todo) {
+  console.log(`Đang viết: ${b.slug} ...`);
   const prompt = `${rules}
 
 # BRIEF BÀI VIẾT
@@ -64,10 +65,11 @@ Viết bài ngay. Chỉ trả về HTML thân bài.`;
   let text = "", used = MODEL, last = "";
   outer: for (const m of [MODEL, ...FALLBACKS.slice(0, 3)]) {
     for (let attempt = 1; attempt <= 3; attempt++) {
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${KEY}`, {
-        method: "POST", headers: { "Content-Type": "application/json" },
+      let res;
+      try { res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${KEY}`, {
+        method: "POST", headers: { "Content-Type": "application/json" }, signal: AbortSignal.timeout(180000),
         body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { temperature: 0.6 } }),
-      });
+      }); } catch (e) { console.log(`  ${m}: hết giờ chờ (${e.name})`); last = `${m}: timeout`; continue; }
       const j = await res.json().catch(() => ({}));
       text = j?.candidates?.[0]?.content?.parts?.map((p) => p.text).join("") || "";
       if (res.ok && text) { used = m; break outer; }
