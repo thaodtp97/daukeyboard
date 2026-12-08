@@ -73,9 +73,10 @@ Viết bài ngay. Chỉ trả về HTML thân bài.`;
       const j = await res.json().catch(() => ({}));
       text = j?.candidates?.[0]?.content?.parts?.map((p) => p.text).join("") || "";
       if (res.ok && text) { used = m; break outer; }
-      last = `${m}: ${res.status} ${JSON.stringify(j).slice(0, 200)}`;
+      last = `${m}: ${res.status} ${(j?.error?.message || "").slice(0, 400)} ${JSON.stringify(j?.error?.details || []).match(/quota(Id|Metric)\":\"[^\"]+/g)?.join(" ") || ""}`;
+      if (res.status === 429 && /PerDay|per day|limit: 0/i.test(JSON.stringify(j))) { console.log(`  ${m}: hết lượt miễn phí trong ngày`); break; }
       console.log(`  thử lại (${last})`);
-      if (![429, 500, 503].includes(res.status)) break;
+      if (![429, 500, 503].includes(res.status) || attempt === 2) break;
       await new Promise((r) => setTimeout(r, 20000 * attempt));
     }
   }
