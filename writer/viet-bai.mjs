@@ -15,13 +15,15 @@ const want = (process.argv[2] || "").split(",").map((s) => s.trim()).filter(Bool
 const todo = briefs.filter((b) => (want.length ? want.includes(b.slug) : b.status === "cho-gemini"));
 if (!todo.length) { console.log("Không có brief nào cần viết."); process.exit(0); }
 
+let FALLBACKS = [];
 async function pickModel() {
   // Nếu model mặc định không còn, tự chọn model "flash" mới nhất có hỗ trợ generateContent
   const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${KEY}`);
   const j = await r.json();
   const names = (j.models || []).filter((m) => (m.supportedGenerationMethods || []).includes("generateContent")).map((m) => m.name.replace("models/", ""));
+  const flash = names.filter((n) => /flash/.test(n) && !/image|tts|live|exp|audio/.test(n)).sort().reverse();
+  FALLBACKS = flash.filter((n) => n !== MODEL);
   if (names.includes(MODEL)) return MODEL;
-  const flash = names.filter((n) => /flash/.test(n) && !/lite|image|tts|live|exp/.test(n)).sort().reverse();
   return flash[0] || names[0];
 }
 
@@ -39,6 +41,7 @@ function clean(html) {
     .replace(/<\/?(html|head|body|h1|script|style|iframe)[^>]*>/gi, "").replace(/—/g, ",").trim();
 }
 
+let failed = 0;
 MODEL = await pickModel();
 console.log(`Dùng model: ${MODEL}`);
 for (const b of todo) {
@@ -57,13 +60,24 @@ for (const b of todo) {
 ${productFacts(b.products) || "(bài này không nói về mẫu cụ thể)"}
 
 Viết bài ngay. Chỉ trả về HTML thân bài.`;
-  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${KEY}`, {
-    method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { temperature: 0.6 } }),
-  });
-  const j = await res.json();
-  const text = j?.candidates?.[0]?.content?.parts?.map((p) => p.text).join("") || "";
-  if (!res.ok || !text) { console.log(`LỖI ${b.slug}: ${res.status} ${JSON.stringify(j).slice(0, 300)}`); continue; }
+  // Gemini miễn phí hay báo quá tải (503/429): thử lại có giãn cách, rồi đổi sang model flash khác
+  let text = "", used = MODEL, last = "";
+  outer: for (const m of [MODEL, ...FALLBACKS.slice(0, 3)]) {
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${KEY}`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { temperature: 0.6 } }),
+      });
+      const j = await res.json().catch(() => ({}));
+      text = j?.candidates?.[0]?.content?.parts?.map((p) => p.text).join("") || "";
+      if (res.ok && text) { used = m; break outer; }
+      last = `${m}: ${res.status} ${JSON.stringify(j).slice(0, 200)}`;
+      console.log(`  thử lại (${last})`);
+      if (![429, 500, 503].includes(res.status)) break;
+      await new Promise((r) => setTimeout(r, 20000 * attempt));
+    }
+  }
+  if (!text) { console.log(`LỖI ${b.slug}: ${last}`); failed++; continue; }
   const header = `<!--
 title: ${b.title}
 description: ${b.description}
@@ -72,7 +86,7 @@ excerpt: ${b.excerpt}
 date: ${new Date().toISOString().slice(0, 10)}
 products: ${b.products.join(", ")}
 review: true
-writer: gemini (${MODEL}), chưa biên tập
+writer: gemini (${used}), chưa biên tập
 -->
 `;
   fs.mkdirSync(path.join(ROOT, "content/tu-van"), { recursive: true });
@@ -81,3 +95,4 @@ writer: gemini (${MODEL}), chưa biên tập
   console.log(`OK ${b.slug} (${text.split(/\s+/).length} chữ)`);
 }
 fs.writeFileSync(briefsFile, JSON.stringify(briefs, null, 2) + "\n");
+if (failed === todo.length) { console.error("Không viết được bài nào."); process.exitCode = 1; }
