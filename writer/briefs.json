@@ -139,7 +139,7 @@
   },
   {
     "slug": "ban-phim-3-mode-la-gi",
-    "status": "cho-gemini",
+    "status": "gemini-da-viet, claude-da-bien-tap",
     "keyword": "bàn phím 3 mode là gì",
     "secondary": [
       "cách kết nối bàn phím bluetooth",
@@ -173,7 +173,7 @@
   },
   {
     "slug": "so-sanh-lingbao-k87-va-xinmeng-m87-lite",
-    "status": "cho-gemini",
+    "status": "gemini-da-viet, claude-da-bien-tap",
     "keyword": "lingbao k87 vs xinmeng m87 lite",
     "secondary": [
       "bàn phím cơ tkl 489k",
@@ -205,7 +205,7 @@
   },
   {
     "slug": "ban-phim-co-duoi-500k",
-    "status": "cho-gemini",
+    "status": "gemini-da-viet, claude-da-bien-tap",
     "keyword": "bàn phím cơ dưới 500k",
     "secondary": [
       "bàn phím cơ giá rẻ không dây",
@@ -240,7 +240,7 @@
   },
   {
     "slug": "ban-phim-co-go-em-cho-van-phong",
-    "status": "cho-gemini",
+    "status": "gemini-da-viet, claude-da-bien-tap",
     "keyword": "bàn phím cơ gõ êm",
     "secondary": [
       "bàn phím cơ văn phòng",
